@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#0e0e0e">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>학원 홈페이지 스튜디오</title>
+<title>knmseo</title>
 <meta name="description" content="광고하지 않는 학원을 위한 홈페이지. 원장님의 교육 철학을 학부모가 확인하러 오는 곳에 담습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -244,6 +244,24 @@ h1{font-weight:300;font-size:clamp(27px,6.2vw,76px);text-wrap:balance;line-heigh
 .yrs li.now strong{color:var(--acc);font-weight:500}
 .yrs li b{display:block;font-weight:500}.yrs li span{color:var(--mute)}
 
+/* motto */
+.motto{padding-block:clamp(72px,10vw,140px);border-block:1px solid var(--line)}
+.m-big{margin:0;font-weight:300;font-size:clamp(40px,7vw,96px);line-height:1.08;letter-spacing:-.04em;text-wrap:balance}
+.m-big span{color:var(--mute)}
+.m-sub{color:var(--soft);font-size:clamp(16px,1.6vw,19px);max-width:36em;margin:28px 0 56px}
+.vs{border-top:1px solid var(--line)}
+.vs>div{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.2fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.vs-h{font-size:13px;color:var(--mute);padding-block:12px!important}
+.vs-r>span:first-child{font-size:13px;color:var(--mute)}
+.vs-r>span:nth-child(2){color:var(--mute);text-decoration:line-through;text-decoration-color:#4a4942}
+.vs-r b{font-weight:500;font-size:17px}
+.vs-r b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:10px;vertical-align:2px}
+@media(max-width:600px){.vs>div{grid-template-columns:1fr;gap:4px}.vs-h{display:none!important}.vs-r>span:first-child{margin-bottom:2px}}
+/* library */
+.library{padding-top:clamp(64px,8vw,112px);border-top:1px solid var(--line)}
+.lib-hd{margin-bottom:32px}
+.library .why{border-top:0;padding-top:0}
+
 /* carousel */
 .why{padding-block:clamp(64px,8vw,112px);border-top:1px solid var(--line)}
 .why-hd{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:32px}
@@ -287,7 +305,7 @@ h2 em{font-style:normal;color:var(--mute)}
 /* close */
 .close{padding-block:clamp(72px,9vw,128px);text-align:center}
 .close p{color:var(--mute);max-width:32em;margin:18px auto 30px}
-.fit{padding-block:clamp(64px,8vw,112px);border-top:1px solid var(--line)}
+.fit{padding-block:clamp(64px,8vw,112px)}
 .fit-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
 .fit-g>div{border-radius:var(--r);padding:28px}
 .fit .yes{background:var(--panel)}.fit .no{border:1px solid var(--line);color:var(--mute)}
@@ -328,7 +346,7 @@ footer nav{display:flex;gap:18px}
  <div class="wrap nav">
   <a class="logo" href="#top" aria-label="홈">
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 9v12"/></svg>
-   학원 홈페이지 스튜디오
+   knmseo
   </a>
   <nav class="links" aria-label="주요 메뉴">
    <button id="megaBtn" aria-expanded="false" aria-controls="mega">작업</button>
@@ -354,12 +372,72 @@ footer nav{display:flex;gap:18px}
   <p>소개를 받은 학부모도 연락하기 전에 꼭 검색해 봅니다. 그 순간 보이는 곳에 원장님의 교육 철학을 담습니다.</p>
   <div class="cta">
    <a class="btn dark kakao" href="#"><svg class="kk" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7s-4-7-9-7z"/></svg>카카오톡으로 상담하기</a>
-   <a class="btn line" href="#why">구성 요소 보기</a>
+   <a class="btn line" href="#library">구성 요소 보기</a>
   </div>
  </div>
  </section>
 
- <section class="wrap bento" id="bento" aria-label="홈페이지 구성 요소">
+
+
+ <section class="motto" aria-label="우리의 원칙">
+  <div class="wrap">
+   <p class="m-big"><span>알리는 게 아니라,</span><br>확신시킵니다.</p>
+   <p class="m-sub">저희가 만드는 사이트는 광고판이 아닙니다. 소개받고 검색해 들어온 학부모가 "여기구나" 하고 확신하는 곳입니다.</p>
+   <div class="vs">
+    <div class="vs-h"><span></span><span>광고는</span><span>저희는</span></div>
+    <div class="vs-r"><span>목표</span><span>더 많은 사람에게 알립니다</span><b>이미 관심 있는 학부모를 확신시킵니다</b></div>
+    <div class="vs-r"><span>방식</span><span>블로그 물량과 키워드 순위</span><b>인터뷰, 기획서, 맞춤 제작</b></div>
+    <div class="vs-r"><span>문구</span><span>"지역 1등" 같은 광고 문구</span><b>원장님의 말을 학부모의 언어로</b></div>
+    <div class="vs-r"><span>이후</span><span>매달 포스팅 물량</span><b>원장님은 말씀만, 작성과 게시는 저희가</b></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="wrap fit">
+  <h2>모든 학원을 받지는 않습니다.<br><em>맞는 분께만 제대로 만듭니다.</em></h2>
+  <div class="fit-g">
+   <div class="yes"><h3>이런 원장님께 맞습니다</h3><ul>
+    <li>소개와 입소문으로 학생이 오는 학원</li>
+    <li>교육 철학은 분명한데, 말로 정리할 시간이 없는 원장님</li>
+    <li>홈페이지를 직접 관리할 여유가 없는 분. 말씀만 해 주시면 저희가 쓰고 올립니다</li>
+   </ul></div>
+   <div class="no"><h3>맞지 않을 수 있습니다</h3><ul>
+    <li>블로그 물량이나 키워드 순위가 필요한 경우</li>
+    <li>"지역 1등", "6개월 만에" 같은 광고 문구를 원하는 경우</li>
+    <li>템플릿으로 가장 빠르고 싸게 만들고 싶은 경우</li>
+   </ul></div>
+  </div>
+ </section>
+
+ <section class="plan">
+  <div class="wrap plan-in">
+   <div>
+    <h2>인터뷰는 한 번.<br><em>나머지는 저희가 정리합니다.</em></h2>
+    <p>원장님은 평소처럼 말씀만 해 주세요. 그 말을 학부모가 읽는 문장으로 옮기고, 왜 이렇게 구성했는지 기획서로 먼저 보여드립니다.</p>
+    <div class="cta" style="justify-content:flex-start">
+     <a class="btn light" href="process.html">진행 방식 보기</a>
+     <a class="btn line kakao" href="#"><svg class="kk" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7s-4-7-9-7z"/></svg>카톡 상담</a>
+    </div>
+    <div class="facts">
+     <div><b>초안 먼저</b><span>계약 전에 보여드립니다</span></div>
+     <div><b>인터뷰 1회</b><span>말씀만 해 주시면 됩니다</span></div>
+     <div><b>과목 무관</b><span>국어부터 탐구까지</span></div>
+    </div>
+   </div>
+   <div>
+    <div class="frame">
+     <div class="doc" role="tabpanel" id="doc" aria-live="polite"></div>
+     <div class="tabs" role="tablist" id="tabs"></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="library" id="library">
+  <div class="wrap lib-hd">
+   <h2>홈페이지를 이루는 요소들<br><em>학원마다 필요한 것만 골라 맞춰 만듭니다.</em></h2>
+  </div>
+ <div class="wrap bento" id="bento" aria-label="홈페이지 구성 요소">
   <button class="tile" data-k="qa">
    <div class="demo"><div class="qa">
     <p class="q">중2인데 통합과학은 언제 시작하면 될까요?</p>
@@ -439,9 +517,8 @@ footer nav{display:flex;gap:18px}
    <div class="cap">입시 변화 안내<span>3가지 버전</span></div>
   </button>
   <p class="note">화면 속 학원명, 선생님, 일정은 모두 예시입니다.</p>
- </section>
-
- <section class="why" id="why">
+ </div>
+ <div class="why" id="why">
   <div class="wrap">
    <div class="why-hd">
     <h2>요소마다 이유가 있습니다.<br><em>학부모가 묻는 것에서 시작합니다.</em></h2>
@@ -449,46 +526,7 @@ footer nav{display:flex;gap:18px}
    </div>
    <div class="track" id="track" tabindex="0" aria-label="구성 요소 갤러리"></div>
   </div>
- </section>
-
- <section class="wrap fit">
-  <h2>모든 학원을 받지는 않습니다.<br><em>맞는 분께만 제대로 만듭니다.</em></h2>
-  <div class="fit-g">
-   <div class="yes"><h3>이런 원장님께 맞습니다</h3><ul>
-    <li>소개와 입소문으로 학생이 오는 학원</li>
-    <li>교육 철학은 분명한데, 말로 정리할 시간이 없는 원장님</li>
-    <li>홈페이지를 직접 관리할 여유가 없는 분. 말씀만 해 주시면 저희가 쓰고 올립니다</li>
-   </ul></div>
-   <div class="no"><h3>맞지 않을 수 있습니다</h3><ul>
-    <li>블로그 물량이나 키워드 순위가 필요한 경우</li>
-    <li>"지역 1등", "6개월 만에" 같은 광고 문구를 원하는 경우</li>
-    <li>템플릿으로 가장 빠르고 싸게 만들고 싶은 경우</li>
-   </ul></div>
-  </div>
- </section>
-
- <section class="plan">
-  <div class="wrap plan-in">
-   <div>
-    <h2>인터뷰는 한 번.<br><em>나머지는 저희가 정리합니다.</em></h2>
-    <p>원장님은 평소처럼 말씀만 해 주세요. 그 말을 학부모가 읽는 문장으로 옮기고, 왜 이렇게 구성했는지 기획서로 먼저 보여드립니다.</p>
-    <div class="cta" style="justify-content:flex-start">
-     <a class="btn light" href="process.html">진행 방식 보기</a>
-     <a class="btn line kakao" href="#"><svg class="kk" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7s-4-7-9-7z"/></svg>카톡 상담</a>
-    </div>
-    <div class="facts">
-     <div><b>초안 먼저</b><span>계약 전에 보여드립니다</span></div>
-     <div><b>인터뷰 1회</b><span>말씀만 해 주시면 됩니다</span></div>
-     <div><b>과목 무관</b><span>국어부터 탐구까지</span></div>
-    </div>
-   </div>
-   <div>
-    <div class="frame">
-     <div class="doc" role="tabpanel" id="doc" aria-live="polite"></div>
-     <div class="tabs" role="tablist" id="tabs"></div>
-    </div>
-   </div>
-  </div>
+ </div>
  </section>
 
  <section class="wrap close">
@@ -501,7 +539,7 @@ footer nav{display:flex;gap:18px}
 <a class="btn dark kakao mbar" href="#"><svg class="kk" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7s-4-7-9-7z"/></svg>카카오톡으로 상담하기</a>
 
 <footer>
- <div class="wrap"><span>© 2026 학원 홈페이지 스튜디오</span><nav><a href="#why">작업</a><a href="process.html">진행 방식</a><a href="pricing.html">가격</a><a class="kakao" href="#">카톡 상담</a></nav></div>
+ <div class="wrap"><span>© 2026 knmseo</span><nav><a href="#library">작업</a><a href="process.html">진행 방식</a><a href="pricing.html">가격</a><a class="kakao" href="#">카톡 상담</a></nav></div>
 </footer>
 
 <script>
@@ -632,33 +670,34 @@ const rotTimer = setInterval(() => { if (paused || document.hidden) return; ri =
 const band = document.querySelector('.hero-band'), cv = document.getElementById('crowd'), cx = cv.getContext('2d');
 const COLS = ['#fefcde','#fefcde','#fefcde','#00ff72','#00ff72','#bdf7cf','#55544a'];
 let W = 0, H = 0, dots = [], start = performance.now(), running = false, visible = true, raf = 0;
+let box = {l: 0, t: 0, r: 0, b: 0};
 const seedDots = () => {
- const n = W < 600 ? 70 : 120; dots = [];
+ const n = W < 600 ? 80 : 140; dots = [];
  for (let i = 0; i < n; i++) {
   const big = Math.random();
-  dots.push({a: Math.random() * Math.PI * 2, f: Math.pow(Math.random(), .8), r: big < .07 ? 9 + Math.random() * 10 : big < .35 ? 4 + Math.random() * 4 : 1.4 + Math.random() * 2.6,
+  dots.push({a: Math.random() * Math.PI * 2, f: .16 + .84 * Math.sqrt(Math.random()), r: big < .06 ? 9 + Math.random() * 10 : big < .32 ? 4 + Math.random() * 4 : 1.4 + Math.random() * 2.6,
    sp: (Math.random() - .5) * .00009, a0: (Math.random() - .5) * 2.4, s0: 1.7 + Math.random() * 1.2, dl: Math.random() * 900, ph: Math.random() * 6.28, c: COLS[Math.floor(Math.random() * COLS.length)]});
  }
 };
 const ease = x => 1 - Math.pow(1 - x, 3);
 const frame = now => {
+ // one true circle, centred; never stretched to the band's shape
  const t = now - start, mx = W / 2, my = H / 2, mob = W < 600;
- const rxi = mob ? W * .40 : Math.min(W * .36, 520), rxo = mob ? W * .52 : Math.min(W * .5, 720);
- const ryi = H * (mob ? .40 : .34), ryo = H * .52;
+ const R = Math.min(W * .47, H * .5, 470);
  cx.clearRect(0, 0, W, H);
  const pts = dots.map(d => {
   const e = reduce ? 1 : ease(Math.min(1, Math.max(0, (t - d.dl) / 2600)));
-  const k = d.f + .035 * Math.sin(t * .0005 + d.ph);
-  const th = d.a + d.sp * t + d.a0 * (1 - e), sc = 1 + (d.s0 - 1) * (1 - e);
-  return [mx + Math.cos(th) * (rxi + (rxo - rxi) * k) * sc, my + Math.sin(th) * (ryi + (ryo - ryi) * k) * sc, d, e];
+  const k = Math.min(1, d.f + .03 * Math.sin(t * .0005 + d.ph));
+  const th = d.a + d.sp * t + d.a0 * (1 - e), rr = R * k * (1 + (d.s0 - 1) * (1 - e));
+  return [mx + Math.cos(th) * rr, my + Math.sin(th) * rr, d, e];
  });
  cx.lineWidth = .6;
- pts.forEach(([x, y, d, e]) => { cx.strokeStyle = `rgba(254,252,222,${.07 * e})`; cx.beginPath(); cx.moveTo(mx, my); cx.lineTo(x, y); cx.stroke(); });
- cx.save(); cx.translate(mx, my); cx.scale(1, ryi / rxi);
- const g = cx.createRadialGradient(0, 0, 0, 0, 0, rxi * 1.05);
- g.addColorStop(0, 'rgba(14,14,14,.96)'); g.addColorStop(.75, 'rgba(14,14,14,.9)'); g.addColorStop(1, 'rgba(14,14,14,0)');
- cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, rxi * 1.05, 0, 6.29); cx.fill(); cx.restore();
- pts.forEach(([x, y, d, e]) => { cx.globalAlpha = (mob ? .4 : 1) * Math.min(1, e * 1.4); cx.fillStyle = d.c; cx.beginPath(); cx.arc(x, y, mob ? d.r * .7 : d.r, 0, 6.29); cx.fill(); });
+ pts.forEach(([x, y, d, e]) => { cx.strokeStyle = `rgba(254,252,222,${.08 * e})`; cx.beginPath(); cx.moveTo(mx, my); cx.lineTo(x, y); cx.stroke(); });
+ pts.forEach(([x, y, d, e]) => {
+  const under = x > box.l && x < box.r && y > box.t && y < box.b;
+  cx.globalAlpha = (under ? (mob ? .28 : .14) : mob ? .8 : 1) * Math.min(1, e * 1.4);
+  cx.fillStyle = d.c; cx.beginPath(); cx.arc(x, y, mob ? d.r * .75 : d.r, 0, 6.29); cx.fill();
+ });
  cx.globalAlpha = 1;
 };
 const loop = now => { frame(now); raf = (running && visible && !document.hidden) ? requestAnimationFrame(loop) : 0; };
@@ -666,6 +705,9 @@ const kick = () => { if (!raf && running && visible) raf = requestAnimationFrame
 const size = () => {
  const r = band.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), was = W < 600;
  W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ // dots dim where they would sit under the hero text
+ const rs = [...document.querySelectorAll('.hero h1, .hero p, .hero .cta > *')].map(el => { if (el.matches('h1, p')) { const g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect(); } return el.getBoundingClientRect(); });
+ box = {l: Math.min(...rs.map(q => q.left)) - r.left - 16, r: Math.max(...rs.map(q => q.right)) - r.left + 16, t: Math.min(...rs.map(q => q.top)) - r.top - 16, b: Math.max(...rs.map(q => q.bottom)) - r.top + 16};
  if (!dots.length || was !== (W < 600)) seedDots();
  frame(performance.now());
 };
