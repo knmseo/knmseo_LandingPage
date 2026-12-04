@@ -199,7 +199,17 @@ const frame = now => {
   return [mx + Math.cos(th) * rr, my + Math.sin(th) * rr, d, e];
  });
  cx.lineWidth = .6;
- pts.forEach(([x, y, d, e]) => { cx.strokeStyle = `rgba(254,252,222,${.08 * e})`; cx.beginPath(); cx.moveTo(mx, my); cx.lineTo(x, y); cx.stroke(); });
+ // lines aim at the centre but start only where they leave the text box, fading in from there
+ pts.forEach(([x, y, d, e]) => {
+  const dx = x - mx, dy = y - my;
+  const tx = dx > 0 ? (box.r - mx) / dx : dx < 0 ? (box.l - mx) / dx : Infinity;
+  const ty = dy > 0 ? (box.b - my) / dy : dy < 0 ? (box.t - my) / dy : Infinity;
+  const t0 = Math.max(0, Math.min(tx, ty));
+  if (t0 >= .92) return;
+  const sx = mx + dx * t0, sy = my + dy * t0, g = cx.createLinearGradient(sx, sy, x, y);
+  g.addColorStop(0, 'rgba(254,252,222,0)'); g.addColorStop(1, `rgba(254,252,222,${.1 * e})`);
+  cx.strokeStyle = g; cx.beginPath(); cx.moveTo(sx, sy); cx.lineTo(x, y); cx.stroke();
+ });
  pts.forEach(([x, y, d, e]) => {
   const under = x > box.l && x < box.r && y > box.t && y < box.b;
   cx.globalAlpha = (under ? (mob ? .28 : .14) : mob ? .8 : 1) * Math.min(1, e * 1.4);
