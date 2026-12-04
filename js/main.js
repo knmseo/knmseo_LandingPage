@@ -1,4 +1,4 @@
-// 예한 — page behaviour. Everything runs after the HTML is parsed (script is deferred).
+// Yehan — page behaviour. Everything runs after the HTML is parsed (script is deferred).
 {
 // 카카오톡 채널 링크가 생기면 여기만 바꾸면 됩니다.
 const KAKAO_URL = '#';
