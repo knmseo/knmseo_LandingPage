@@ -2,7 +2,20 @@
 
 광고하지 않는 학원을 위한 홈페이지 제작 스튜디오 knmseo의 자체 사이트입니다. (도메인 미정)
 
-- 정적 사이트, GitHub Pages로 배포
-- `index.html` 한 파일에 HTML, CSS, JS가 모두 들어 있습니다
-- 카카오톡 채널 링크: `index.html` 스크립트 상단의 `KAKAO_URL`
-- 기획과 원칙: Business 프로젝트의 `own-site-plan.md`, `design-principles.md`
+- 주소: https://knmseo.github.io/hagwon-studio-site/
+- 정적 사이트, GitHub Pages가 `main` 브랜치 루트에서 바로 배포합니다. 빌드 과정은 없습니다.
+
+## 파일
+
+| 파일 | 내용 |
+|---|---|
+| `index.html` | 페이지 구조와 문구 |
+| `css/style.css` | 스타일 (색은 맨 위 `:root` 변수에서 바꿉니다) |
+| `js/main.js` | 히어로 원 그래픽, 요소 버전 전환, 캐러셀, 메뉴, 기획서 탭 |
+
+## 자주 바꾸는 곳
+
+- 카카오톡 채널 링크: `js/main.js` 맨 위의 `KAKAO_URL`
+- 요소 설명(학부모가 묻는 것 / 그래서 이렇게 만듭니다): `js/main.js`의 `EL`
+- 요소의 2, 3번째 버전: `js/main.js`의 `VAR` (1번째 버전은 `index.html`의 타일 그대로)
+- 기획서 예시: `js/main.js`의 `PLAN`
