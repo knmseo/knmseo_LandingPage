@@ -22,7 +22,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- nav ---------- */
 header{position:sticky;top:0;z-index:20;background:rgba(14,14,14,.82);backdrop-filter:blur(14px)}
 .nav{display:flex;align-items:center;gap:28px;height:68px}
-.logo,.wordmark{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.14em}
+.logo,.wordmark{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.05em}
 .logo{font-size:22px;line-height:1}
 .links{display:flex;gap:4px;font-size:14px;color:var(--soft)}
 .links>a,.links>button{padding:8px 12px;border-radius:8px}
