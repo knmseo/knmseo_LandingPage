@@ -2,7 +2,7 @@
 // Opening work.html#books (or any element key) starts on that element.
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const track = document.getElementById('wkTrack'), chips = document.getElementById('wkChips'), count = document.getElementById('wkCount');
+const line = document.getElementById('wkLine'), track = document.getElementById('wkTrack'), chips = document.getElementById('wkChips'), count = document.getElementById('wkCount');
 
 track.innerHTML = YH.map(e => `<article class="wk-slide" data-k="${e.k}" aria-label="${e.name}">
  <div class="wk-top">
@@ -20,6 +20,7 @@ const fit = () => { track.style.height = slides[cur].offsetHeight + 'px'; };
 const mark = i => {
  cur = i;
  count.textContent = (i + 1) + ' / ' + slides.length;
+ if (line.textContent !== YH[i].line) { line.textContent = YH[i].line; if (!reduce) { line.classList.remove('swap'); void line.offsetWidth; line.classList.add('swap'); } }
  [...chips.children].forEach((b, k) => b.setAttribute('aria-selected', k === i));
  chips.children[i].scrollIntoView({block: 'nearest', inline: 'nearest'});
  if (location.hash.slice(1) !== keys[i]) history.replaceState(null, '', '#' + keys[i]);
