@@ -26,9 +26,10 @@ const mark = i => {
  if (location.hash.slice(1) !== keys[i]) history.replaceState(null, '', '#' + keys[i]);
  fit();
 };
-const go = (i, instant) => {
+// picking an element switches straight to it: no sliding through the ones in between
+const go = i => {
  i = (i + slides.length) % slides.length;
- track.scrollTo({left: slides[i].offsetLeft - track.offsetLeft, behavior: instant || reduce ? 'auto' : 'smooth'});
+ track.scrollTo({left: slides[i].offsetLeft - track.offsetLeft, behavior: 'auto'});
  mark(i);
 };
 
@@ -44,6 +45,6 @@ const ro = new ResizeObserver(fit); slides.forEach(s => ro.observe(s));
 
 // start on the element named in the address (work.html#books), if any
 const fromHash = () => { const i = keys.indexOf(location.hash.slice(1)); return i < 0 ? 0 : i; };
-go(fromHash(), true);
+go(fromHash());
 addEventListener('hashchange', () => { const i = fromHash(); if (i !== cur) go(i); });
 }
