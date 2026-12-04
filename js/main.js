@@ -120,6 +120,26 @@ bento.addEventListener('mouseenter', () => paused = true);
 bento.addEventListener('mouseleave', () => paused = false);
 setInterval(() => { if (paused || document.hidden) return; ri = (ri + 1) % order.length; light(order[ri]); }, 3000);
 
+// top gallery: four sideways slides with tabs, arrows and arrow keys
+const hgTrack = document.getElementById('hgTrack'), hgSlides = [...hgTrack.children], hgTabs = document.getElementById('hgTabs');
+hgTabs.innerHTML = hgSlides.map((s, i) => `<button role="tab" aria-selected="${i === 0}">${s.getAttribute('aria-label')}</button>`).join('');
+let hgCur = 0;
+const hgGo = i => {
+ hgCur = (i + hgSlides.length) % hgSlides.length;
+ hgTrack.scrollTo({left: hgSlides[hgCur].offsetLeft - hgTrack.offsetLeft, behavior: reduce ? 'auto' : 'smooth'});
+ // on a phone the tabs sit below a tall slide: bring the new slide's top back into view
+ if (hgTrack.getBoundingClientRect().top < 0) hgTrack.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+};
+hgTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) hgGo([...hgTabs.children].indexOf(b)); });
+document.getElementById('hgPrev').onclick = () => hgGo(hgCur - 1);
+document.getElementById('hgNext').onclick = () => hgGo(hgCur + 1);
+hgTrack.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); hgGo(hgCur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); hgGo(hgCur - 1); } });
+// the track takes the height of the slide in view, so a short slide leaves no gap below it
+const hgFit = () => { hgTrack.style.height = hgSlides[hgCur].offsetHeight + 'px'; };
+const hgIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { hgCur = hgSlides.indexOf(e.target); [...hgTabs.children].forEach((b, k) => b.setAttribute('aria-selected', k === hgCur)); hgFit(); } }), {root: hgTrack, threshold: .6});
+const hgRO = new ResizeObserver(hgFit); hgSlides.forEach(s => hgRO.observe(s));
+hgSlides.forEach(s => hgIO.observe(s));
+
 // hero: parents gathering around one academy
 const band = document.querySelector('.hero-band'), cv = document.getElementById('crowd'), cx = cv.getContext('2d');
 const COLS = ['#fefcde','#fefcde','#fefcde','#00ff72','#00ff72','#bdf7cf','#55544a'];
