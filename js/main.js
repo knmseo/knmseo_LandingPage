@@ -136,7 +136,7 @@ const hgIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecti
 const hgRO = new ResizeObserver(hgFit); hgSlides.forEach(s => hgRO.observe(s));
 hgSlides.forEach(s => hgIO.observe(s));
 
-// fit slide: an ASCII chalkboard on an easel, swaying a little (z-buffered point render)
+// fit slide: an ASCII chalkboard on an easel, drawn once at a fixed angle (z-buffered point render)
 const board = document.getElementById('board');
 if (board) {
  const COLS = 72, ROWS = 30, SHADE = ' .:-=+*#%@';
@@ -155,8 +155,8 @@ if (board) {
  const leg = (ax, ay, az, bx, by, bz) => { for (let t = 0; t <= 1; t += .012) for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, nx = Math.cos(a), nz = Math.sin(a); add(ax + (bx - ax) * t + nx * .03, ay + (by - ay) * t, az + (bz - az) * t + nz * .03, nx, 0, nz, .65); } };
  leg(-.18, 1.08, .1, -1.05, -1.6, .1); leg(.18, 1.08, .1, 1.05, -1.6, .1); leg(0, 1.08, .14, 0, -1.6, 1.1);
  const L = [-.45, .55, -.7], LN = Math.hypot(...L); L.forEach((x, k) => L[k] = x / LN);
- const draw = now => {
-  const yaw = Math.sin(now * .0005) * .55, pitch = .12, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+ const draw = () => {
+  const yaw = .3, pitch = .12, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
   const zb = new Float32Array(COLS * ROWS), out = new Array(COLS * ROWS).fill(' '), S = COLS * 1.3;
   for (const [x, y, z, nx, ny, nz, m] of P) {
    const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp + 4.6;
@@ -170,13 +170,7 @@ if (board) {
   let txt = ''; for (let r = 0; r < ROWS; r++) txt += out.slice(r * COLS, r * COLS + COLS).join('') + '\n';
   board.textContent = txt;
  };
- let bRaf = 0, bVis = false, bLast = 0;
- const bLoop = now => { if (now - bLast > 33) { draw(now); bLast = now; } bRaf = (bVis && !document.hidden) ? requestAnimationFrame(bLoop) : 0; };
- draw(1600);
- if (!reduce) {
-  const bIO = new IntersectionObserver(es => { bVis = es[0].isIntersecting; if (bVis && !bRaf) bRaf = requestAnimationFrame(bLoop); }); bIO.observe(board);
-  document.addEventListener('visibilitychange', () => { if (bVis && !bRaf && !document.hidden) bRaf = requestAnimationFrame(bLoop); });
- }
+ draw();
 }
 
 // hero: parents gathering around one academy
