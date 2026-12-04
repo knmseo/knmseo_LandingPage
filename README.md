@@ -2,7 +2,7 @@
 
 광고하지 않는 학원을 위한 홈페이지 제작 스튜디오 YEHAN의 자체 사이트입니다. (도메인 미정)
 
-- 주소: https://knmseo.github.io/hagwon-studio-site/
+- 주소: https://knmseo.github.io/knmseo_LandingPage/
 - 정적 사이트, GitHub Pages가 `main` 브랜치 루트에서 바로 배포합니다. 빌드 과정은 없습니다.
 
 ## 파일
@@ -19,3 +19,7 @@
 - 요소 설명(학부모가 묻는 것 / 그래서 이렇게 만듭니다): `js/main.js`의 `EL`
 - 요소의 2, 3번째 버전: `js/main.js`의 `VAR` (1번째 버전은 `index.html`의 타일 그대로)
 - 기획서 예시: `js/main.js`의 `PLAN`
+
+## 수정 후 배포할 때
+
+`css/style.css`나 `js/main.js`를 고치면 `index.html`에서 해당 파일 링크 끝의 `?v=` 숫자를 하나 올려 주세요. 방문자 브라우저가 예전 파일을 그대로 쓰지 않고 새 파일을 받습니다.
