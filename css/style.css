@@ -316,6 +316,9 @@ h2 em{font-style:normal;color:var(--mute)}
 .close{padding-block:clamp(72px,9vw,128px);text-align:center}
 .close p{color:var(--mute);max-width:32em;margin:18px auto 30px}
 .fit{padding-block:56px}
+.fit-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.board{margin:0;font:clamp(7px,.82vw,12px)/1.15 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--acc);white-space:pre;overflow:hidden;text-align:center;user-select:none}
+@media(max-width:860px){.fit-in{grid-template-columns:1fr}.board{font-size:7.2px;margin-top:8px}}
 .fit-list{list-style:none;margin:36px 0 0;padding:0}
 .fit-list li{position:relative;padding:9px 0 9px 34px}
 .fit-list li.ok+li.no{margin-top:32px}

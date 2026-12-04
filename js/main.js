@@ -136,6 +136,49 @@ const hgIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecti
 const hgRO = new ResizeObserver(hgFit); hgSlides.forEach(s => hgRO.observe(s));
 hgSlides.forEach(s => hgIO.observe(s));
 
+// fit slide: an ASCII chalkboard on an easel, swaying a little (z-buffered point render)
+const board = document.getElementById('board');
+if (board) {
+ const COLS = 72, ROWS = 30, SHADE = ' .:-=+*#%@';
+ const P = []; // [x, y, z, nx, ny, nz, material]
+ const add = (x, y, z, nx, ny, nz, m) => P.push([x, y + .28, z, nx, ny, nz, m]);
+ const seg = (ax, ay, bx, by, px, py) => { const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy))); return Math.hypot(px - ax - t * dx, py - ay - t * dy); };
+ const strokes = [[-.95, .45, .35, .45], [-.95, .2, .7, .2], [-.95, -.05, .05, -.05], [.3, -.38, .47, -.55], [.47, -.55, .85, -.12]];
+ for (let u = -1.2; u <= 1.2; u += .018) for (let v = -.8; v <= .8; v += .018) {
+  const frame = Math.abs(u) > 1.1 || Math.abs(v) > .7;
+  const ink = !frame && strokes.some(q => seg(q[0], q[1], q[2], q[3], u, v) < .05);
+  add(u, v, frame ? -.03 : 0, 0, 0, -1, frame ? .8 : ink ? 1.25 : .42);
+ }
+ for (let v = -.8; v <= .8; v += .018) for (let z = -.03; z <= .08; z += .018) { add(-1.2, v, z, -1, 0, 0, .7); add(1.2, v, z, 1, 0, 0, .7); }
+ for (let u = -1.15; u <= 1.15; u += .018) for (let z = -.2; z <= .02; z += .018) add(u, -.84, z, 0, 1, 0, .75);
+ for (let u = -1.15; u <= 1.15; u += .018) for (let y = -.9; y <= -.84; y += .018) add(u, y, -.2, 0, 0, -1, .75);
+ const leg = (ax, ay, az, bx, by, bz) => { for (let t = 0; t <= 1; t += .012) for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, nx = Math.cos(a), nz = Math.sin(a); add(ax + (bx - ax) * t + nx * .03, ay + (by - ay) * t, az + (bz - az) * t + nz * .03, nx, 0, nz, .65); } };
+ leg(-.18, 1.08, .1, -1.05, -1.6, .1); leg(.18, 1.08, .1, 1.05, -1.6, .1); leg(0, 1.08, .14, 0, -1.6, 1.1);
+ const L = [-.45, .55, -.7], LN = Math.hypot(...L); L.forEach((x, k) => L[k] = x / LN);
+ const draw = now => {
+  const yaw = Math.sin(now * .0005) * .55, pitch = .12, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const zb = new Float32Array(COLS * ROWS), out = new Array(COLS * ROWS).fill(' '), S = COLS * 1.3;
+  for (const [x, y, z, nx, ny, nz, m] of P) {
+   const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp + 4.6;
+   const ooz = 1 / z2, c = Math.round(COLS / 2 + x1 * ooz * S), r = Math.round(ROWS / 2 - y2 * ooz * S * .5);
+   if (c < 0 || c >= COLS || r < 0 || r >= ROWS) continue;
+   const i = r * COLS + c; if (ooz <= zb[i]) continue; zb[i] = ooz;
+   const nx1 = nx * cy + nz * sy, nz1 = -nx * sy + nz * cy, ny2 = ny * cp - nz1 * sp, nz2 = ny * sp + nz1 * cp;
+   const lum = Math.max(.08, nx1 * L[0] + ny2 * L[1] + nz2 * L[2]) * m;
+   out[i] = SHADE[Math.max(1, Math.min(SHADE.length - 1, Math.round(lum * (SHADE.length - 1))))];
+  }
+  let txt = ''; for (let r = 0; r < ROWS; r++) txt += out.slice(r * COLS, r * COLS + COLS).join('') + '\n';
+  board.textContent = txt;
+ };
+ let bRaf = 0, bVis = false, bLast = 0;
+ const bLoop = now => { if (now - bLast > 33) { draw(now); bLast = now; } bRaf = (bVis && !document.hidden) ? requestAnimationFrame(bLoop) : 0; };
+ draw(1600);
+ if (!reduce) {
+  const bIO = new IntersectionObserver(es => { bVis = es[0].isIntersecting; if (bVis && !bRaf) bRaf = requestAnimationFrame(bLoop); }); bIO.observe(board);
+  document.addEventListener('visibilitychange', () => { if (bVis && !bRaf && !document.hidden) bRaf = requestAnimationFrame(bLoop); });
+ }
+}
+
 // hero: parents gathering around one academy
 const band = document.querySelector('.hero-band'), cv = document.getElementById('crowd'), cx = cv.getContext('2d');
 const COLS = ['#fefcde','#fefcde','#fefcde','#00ff72','#00ff72','#bdf7cf','#55544a'];
