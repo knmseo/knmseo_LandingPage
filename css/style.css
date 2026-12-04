@@ -68,8 +68,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,14,14,.82);backdrop-f
 h1{font-weight:300;font-size:clamp(27px,6.2vw,76px);text-wrap:balance;line-height:1.12;letter-spacing:-.035em;margin:0}
 @keyframes in{from{transform:translateY(.5em);opacity:0}}
 .hero p{text-wrap:balance;color:var(--mute);font-size:clamp(16px,1.6vw,18px);max-width:34em;margin:24px auto 32px}
-.hero .lead{color:var(--ink);font-size:clamp(18px,2vw,22px);margin:22px auto 0}
-.hero .lead+p{margin-top:10px}
+.hero .lead{color:var(--ink);font-size:clamp(18px,2vw,22px);line-height:1.55;margin:22px auto 32px}
 .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 
 
