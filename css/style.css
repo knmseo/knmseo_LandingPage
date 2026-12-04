@@ -1,7 +1,7 @@
 /* Yehan — site styles
    Palette: --bg #0E0E0E (black), --ink #FEFCDE (off-white), --acc #00FF72 (the one accent).
    Green is for fills and highlights only; text stays off-white for contrast.
-   Font: IBM Plex Sans KR, light weight at display sizes. */
+   Fonts: IBM Plex Sans KR for everything, DM Serif Display for the YEHAN wordmark only. */
 
 /* ---------- base ---------- */
 :root{color-scheme:dark;--bg:#0e0e0e;--ink:#fefcde;--mute:#9a9884;--line:#2e2d28;--panel:#191916;--card:#262521;--soft:#c9c7b4;--acc:#00ff72;--acc2:#bdf7cf;--r:18px}
@@ -22,8 +22,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- nav ---------- */
 header{position:sticky;top:0;z-index:20;background:rgba(14,14,14,.82);backdrop-filter:blur(14px)}
 .nav{display:flex;align-items:center;gap:28px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
-.logo svg{width:24px;height:24px}
+.logo,.wordmark{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:.06em}
+.logo{font-size:22px;line-height:1}
 .links{display:flex;gap:4px;font-size:14px;color:var(--soft)}
 .links>a,.links>button{padding:8px 12px;border-radius:8px}
 .links>a:hover,.links>button:hover,.links>button[aria-expanded=true]{background:var(--panel)}

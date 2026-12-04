@@ -1,6 +1,6 @@
-# Yehan
+# YEHAN
 
-광고하지 않는 학원을 위한 홈페이지 제작 스튜디오 Yehan의 자체 사이트입니다. (도메인 미정)
+광고하지 않는 학원을 위한 홈페이지 제작 스튜디오 YEHAN의 자체 사이트입니다. (도메인 미정)
 
 - 주소: https://knmseo.github.io/hagwon-studio-site/
 - 정적 사이트, GitHub Pages가 `main` 브랜치 루트에서 바로 배포합니다. 빌드 과정은 없습니다.
