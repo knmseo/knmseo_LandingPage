@@ -1,9 +1,5 @@
-// Yehan — page behaviour. Everything runs after the HTML is parsed (script is deferred).
+// Yehan — main page behaviour (index.html only). Everything runs after the HTML is parsed (script is deferred).
 {
-// 카카오톡 채널 링크가 생기면 여기만 바꾸면 됩니다.
-const KAKAO_URL = '#';
-document.querySelectorAll('.kakao').forEach(a => { a.href = KAKAO_URL; if (KAKAO_URL !== '#') { a.target = '_blank'; a.rel = 'noopener'; } });
-
 const EL = {
  qa:{name:'QnA',desc:'상담 전 질문에 미리 답하기',ask:'"우리 아이 상황에도 맞을까요?"',do:'상담에서 가장 자주 받는 질문을 모아 미리 답해 둡니다. 원장님이 실제로 하시는 대답을 그대로 옮겨서, 전화하기 전에 이미 한 번 상담받은 느낌이 들게 합니다.'},
  curri:{name:'커리큘럼 로드맵',desc:'학년별 순서를 한눈에',ask:'"무엇을, 어떤 순서로 하나요?"',do:'학년과 시기별 단계를 한 줄로 보여 줍니다. 우리 아이가 지금 어디쯤이고 다음에 무엇을 하는지 바로 보이게 만듭니다.'},
