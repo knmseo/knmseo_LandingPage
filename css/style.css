@@ -316,10 +316,9 @@ h2 em{font-style:normal;color:var(--mute)}
 .close{padding-block:clamp(72px,9vw,128px);text-align:center}
 .close p{color:var(--mute);max-width:32em;margin:18px auto 30px}
 .fit{padding-block:56px}
-.fit-list{list-style:none;margin:32px 0 0;padding:8px 28px;border-radius:var(--r);background:var(--panel)}
-.fit-list li{position:relative;padding:16px 0 16px 34px;border-top:1px solid var(--line)}
-.fit-list li:first-child{border-top:0}
-.fit-list li.ok+li.no{border-top-color:#3a3933}
+.fit-list{list-style:none;margin:36px 0 0;padding:0}
+.fit-list li{position:relative;padding:9px 0 9px 34px}
+.fit-list li.ok+li.no{margin-top:32px}
 .fit-list li.no{color:var(--mute)}
 .fit-list li::before{content:"";position:absolute;left:0;top:50%;width:20px;height:20px;margin-top:-10px;background:center/20px no-repeat}
 .fit-list li.ok::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2300ff72' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E")}
