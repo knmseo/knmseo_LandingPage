@@ -26,7 +26,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg-a82);backdrop-filter
 /* logo: the wordmark sets the box size; on hover the mark fades in on top of it, so nothing beside it moves */
 .logo{position:relative;display:block;line-height:0}
 .logo .lg-w{display:block;height:22px;width:auto;transition:opacity .2s}
-.logo .lg-m{position:absolute;left:0;top:50%;height:30px;width:auto;transform:translateY(-50%);opacity:0;transition:opacity .2s}
+.logo .lg-m{position:absolute;left:50%;top:50%;height:30px;width:auto;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s}
 .logo:hover .lg-w,.logo:focus-visible .lg-w{opacity:0}
 .logo:hover .lg-m,.logo:focus-visible .lg-m{opacity:1}
 .links{display:flex;gap:4px;font-size:14px;color:var(--soft)}
