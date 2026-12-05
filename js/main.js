@@ -29,6 +29,8 @@ const hgGo = i => {
 hgTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) hgGo([...hgTabs.children].indexOf(b)); });
 document.getElementById('hgPrev').onclick = () => hgGo(hgCur - 1);
 document.getElementById('hgNext').onclick = () => hgGo(hgCur + 1);
+document.getElementById('hgSidePrev').onclick = () => hgGo(hgCur - 1);
+document.getElementById('hgSideNext').onclick = () => hgGo(hgCur + 1);
 hgTrack.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); hgGo(hgCur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); hgGo(hgCur - 1); } });
 // the track takes the height of the slide in view, so a short slide leaves no gap below it
 const hgFit = () => { hgTrack.style.height = hgSlides[hgCur].offsetHeight + 'px'; };
