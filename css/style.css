@@ -374,7 +374,7 @@ a.tile:hover .cap-go,a.tile:focus-visible .cap-go{display:inline}
 
 /* ---------- interactive versions (js/demos.js pickers) ---------- */
 .stage [data-pick] [data-v]{cursor:pointer}
-[data-pick] [data-v]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[data-pick] [data-v]:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 /* 시간표 주간표: 학년 filter */
 .wk-hd{align-items:center}
 .wk-f{display:flex;gap:4px}
@@ -674,7 +674,8 @@ h1 em{font-style:normal;color:var(--mute)}
 .work-hd h1{font-size:clamp(30px,4vw,48px);line-height:1.25}
 .work-hd h1 em{display:inline-block}
 .work-hd h1 em.swap{animation:in .45s cubic-bezier(.2,.8,.2,1)}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:28px}
+/* room inside the scroll box so focus rings and hover rings are not cut off */
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px;margin:-6px -6px 22px}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;font-size:14px;color:var(--soft);border:1px solid var(--line)}
 .chips button:hover{border-color:var(--line-hover);color:var(--ink)}
