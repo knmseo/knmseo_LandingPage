@@ -1,7 +1,7 @@
 /* Yehan — site styles
    Palette: --bg #0E0E0E (black), --ink #FEFCDE (off-white), --acc #00FF72 (the one accent).
    Green is for fills and highlights only; text stays off-white for contrast.
-   Fonts: Gowun Batang for titles (h1, h2), IBM Plex Sans KR for everything else, DM Serif Display for the YEHAN wordmark. */
+   Fonts: Nanum Myeongjo for titles (h1, h2), IBM Plex Sans KR for everything else, DM Serif Display for the YEHAN wordmark. */
 
 /* ---------- base ---------- */
 :root{color-scheme:dark;--bg:#0e0e0e;--ink:#fefcde;--mute:#9a9884;--line:#2e2d28;--panel:#191916;--card:#262521;--soft:#c9c7b4;--acc:#00ff72;--acc2:#bdf7cf;--r:18px;--line-2:#4a4942;--line-3:#3a3933;--line-4:#34332d;--line-hover:#6a6858;--card-2:#302f2a;--card-hover:#20201c;--deep:#050505;--deep-2:#0a0a09;--deep-3:#121210;--black:#000;--gray-2:#222;--gray-2a:#2a2a2a;--gray-3:#333;--gray-5:#555;--gray-9:#999;--gray-a:#aaa;--mute-2:#8c8a76;--soft-2:#b9b7a3;--memo:#d4d0aa;--paper:#e4e0b8;--acc-hover:#5dff9f;--acc-deep:#00d863;--acc-glow:#eafbd8;--shade-08:rgba(0,0,0,.08);--shade-12:rgba(0,0,0,.12);--shade-14:rgba(0,0,0,.14);--shade-45:rgba(0,0,0,.45);--shade-50:rgba(0,0,0,.5);--shade-60:rgba(0,0,0,.6);--shade-80:rgba(0,0,0,.8);--shade-90:rgba(0,0,0,.9);--bg-a70:rgba(14,14,14,.7);--bg-a82:rgba(14,14,14,.82);--ink-a15:rgba(254,252,222,.15);--ink-a16:rgba(254,252,222,.16);--ink-a40:rgba(254,252,222,.4);--acc-shadow:rgba(0,90,40,.35)}
@@ -23,7 +23,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 header{position:sticky;top:0;z-index:20;background:var(--bg-a82);backdrop-filter:blur(14px)}
 .nav{display:flex;align-items:center;gap:28px;height:68px}
 .logo,.wordmark{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.05em}
-.logo{font-size:22px;line-height:1}
+.logo{display:block;line-height:0}
+.logo img{display:block;height:22px;width:auto}
 .links{display:flex;gap:4px;font-size:14px;color:var(--soft)}
 .links>a{padding:8px 12px;border-radius:8px}
 .links>a:hover{background:var(--panel)}
@@ -62,7 +63,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg-a82);backdrop-filter
 .hero-band{position:relative;overflow:hidden}
 #crowd{position:absolute;inset:0;width:100%;height:100%}
 .hero{position:relative;text-align:center;display:flex;flex-direction:column;justify-content:center;padding-block:48px}
-h1,h2{font-family:"Gowun Batang",serif;font-weight:400}
+h1,h2{font-family:"Nanum Myeongjo",serif;font-weight:400}
 h1{font-size:clamp(27px,6.2vw,76px);text-wrap:balance;line-height:1.2;letter-spacing:-.02em;margin:0}
 @keyframes in{from{transform:translateY(.5em);opacity:0}}
 .hero p{text-wrap:balance;color:var(--mute);font-size:clamp(16px,1.6vw,18px);max-width:34em;margin:24px auto 32px}
