@@ -29,4 +29,33 @@ document.addEventListener('click', e => {
  if (pick) setFront(bs, +pick.dataset.bs);
  else if (step) setFront(bs, cur + +step.dataset.bsStep);
 });
+// pickers: inside [data-pick], clicking a [data-v] item selects it; [data-p] panels with the same value show.
+// The container gets data-sel, so CSS can filter or dim. data-toggle lets a second click clear it; [data-close] clears it.
+// On the main page the versions sit inside tile links, so clicks there keep opening the 콘텐츠 page.
+const pick = (g, v) => {
+ const cls = g.dataset.pick || 'on';
+ if (v == null) delete g.dataset.sel; else g.dataset.sel = v;
+ g.querySelectorAll('[data-v],[data-p]').forEach(x => x.classList.toggle(cls, (x.dataset.v ?? x.dataset.p) === v));
+};
+document.addEventListener('click', e => {
+ const t = e.target.closest ? e.target : e.target.parentElement;
+ const g = t && t.closest('[data-pick]');
+ if (!g || g.closest('.tile')) return;
+ if (t.closest('[data-close]')) return pick(g, null);
+ const it = t.closest('[data-v]');
+ if (!it || !g.contains(it)) return;
+ const v = it.dataset.v;
+ pick(g, g.hasAttribute('data-toggle') && g.dataset.sel === v ? null : v);
+});
+document.addEventListener('keydown', e => {
+ if (e.key !== 'Enter' && e.key !== ' ') return;
+ const it = e.target.closest && e.target.closest('[data-pick] [data-v], [data-pick] [data-close]');
+ if (!it) return;
+ e.preventDefault();
+ it.dispatchEvent(new MouseEvent('click', {bubbles: true}));
+});
+// make the picker items reachable by keyboard (runs after work.js has drawn the versions)
+document.addEventListener('DOMContentLoaded', () => {
+ document.querySelectorAll('[data-pick] [data-v]').forEach(x => { if (!x.closest('.tile')) { x.setAttribute('tabindex', '0'); x.setAttribute('role', 'button'); } });
+});
 }
