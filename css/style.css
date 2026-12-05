@@ -1,10 +1,15 @@
 /* Yehan — site styles
    Palette: --bg #0E0E0E (black), --ink #FEFCDE (off-white), --acc #00FF72 (the one accent).
+   Light mode ([data-theme=light]): --bg #F5EBDD, cards #FEFCDE, accent #F2765E; every colour goes through these tokens.
    Green is for fills and highlights only; text stays off-white for contrast.
    Fonts: Nanum Myeongjo for titles (h1, h2), IBM Plex Sans KR for everything else, DM Serif Display for the YEHAN wordmark. */
 
 /* ---------- base ---------- */
-:root{color-scheme:dark;--bg:#0e0e0e;--ink:#fefcde;--mute:#9a9884;--line:#2e2d28;--panel:#191916;--card:#262521;--soft:#c9c7b4;--acc:#00ff72;--acc2:#bdf7cf;--r:18px;--line-2:#4a4942;--line-3:#3a3933;--line-4:#34332d;--line-hover:#6a6858;--card-2:#302f2a;--card-hover:#20201c;--deep:#050505;--deep-2:#0a0a09;--deep-3:#121210;--black:#000;--gray-2:#222;--gray-2a:#2a2a2a;--gray-3:#333;--gray-5:#555;--gray-9:#999;--gray-a:#aaa;--mute-2:#8c8a76;--soft-2:#b9b7a3;--memo:#d4d0aa;--paper:#e4e0b8;--acc-hover:#5dff9f;--acc-deep:#00d863;--acc-glow:#eafbd8;--shade-08:rgba(0,0,0,.08);--shade-12:rgba(0,0,0,.12);--shade-14:rgba(0,0,0,.14);--shade-45:rgba(0,0,0,.45);--shade-50:rgba(0,0,0,.5);--shade-60:rgba(0,0,0,.6);--shade-80:rgba(0,0,0,.8);--shade-90:rgba(0,0,0,.9);--bg-a70:rgba(14,14,14,.7);--bg-a82:rgba(14,14,14,.82);--ink-a15:rgba(254,252,222,.15);--ink-a16:rgba(254,252,222,.16);--ink-a40:rgba(254,252,222,.4);--acc-shadow:rgba(0,90,40,.35)}
+:root{color-scheme:dark;--bg:#0e0e0e;--ink:#fefcde;--mute:#9a9884;--line:#2e2d28;--panel:#191916;--card:#262521;--soft:#c9c7b4;--acc:#00ff72;--acc2:#bdf7cf;--r:18px;--line-2:#4a4942;--line-3:#3a3933;--line-4:#34332d;--line-hover:#6a6858;--card-2:#302f2a;--card-hover:#20201c;--deep:#050505;--deep-2:#0a0a09;--deep-3:#121210;--black:#000;--gray-2:#222;--gray-2a:#2a2a2a;--gray-3:#333;--gray-5:#555;--gray-9:#999;--gray-a:#aaa;--mute-2:#8c8a76;--soft-2:#b9b7a3;--memo:#d4d0aa;--paper:#e4e0b8;--acc-hover:#5dff9f;--acc-deep:#00d863;--acc-glow:#eafbd8;--shade-08:rgba(0,0,0,.08);--shade-12:rgba(0,0,0,.12);--shade-14:rgba(0,0,0,.14);--shade-45:rgba(0,0,0,.45);--shade-50:rgba(0,0,0,.5);--shade-60:rgba(0,0,0,.6);--shade-80:rgba(0,0,0,.8);--shade-90:rgba(0,0,0,.9);--bg-a70:rgba(14,14,14,.7);--bg-a82:rgba(14,14,14,.82);--ink-a15:rgba(254,252,222,.15);--ink-a16:rgba(254,252,222,.16);--ink-a40:rgba(254,252,222,.4);--acc-shadow:rgba(0,90,40,.35);--no:#ff5c5c}
+/* light mode: same token names, warm paper palette, coral accent (html[data-theme=light], set by the header switch) */
+[data-theme=light]{color-scheme:light;--bg:#f5ebdd;--ink:#16140f;--mute:#7d7566;--line:#e3d6c2;--panel:#fefcde;--card:#f6eedd;--soft:#3f3b33;--acc:#f2765e;--acc2:#f9c4b6;--line-2:#cdbea6;--line-3:#dacbb3;--line-4:#ddcfb9;--line-hover:#a99a80;--card-2:#efe4d0;--card-hover:#fffdf0;--deep:#efe2cd;--deep-2:#f8f1e4;--deep-3:#f1e6d4;--black:#ebdcc4;--gray-2:#e8dcc8;--gray-2a:#e0d3bd;--gray-3:#d6c8b0;--gray-5:#a89a82;--gray-9:#7d7566;--gray-a:#6a6458;--mute-2:#8d8574;--soft-2:#b3a68f;--memo:#f3e3c3;--paper:#ede0c8;--acc-hover:#f48d78;--acc-deep:#e05f47;--acc-glow:#fde4dc;--shade-08:rgba(90,60,30,.05);--shade-12:rgba(90,60,30,.07);--shade-14:rgba(90,60,30,.08);--shade-45:rgba(90,60,30,.16);--shade-50:rgba(90,60,30,.18);--shade-60:rgba(90,60,30,.2);--shade-80:rgba(90,60,30,.24);--shade-90:rgba(90,60,30,.28);--bg-a70:rgba(245,235,221,.7);--bg-a82:rgba(245,235,221,.86);--ink-a15:rgba(22,20,15,.1);--ink-a16:rgba(22,20,15,.12);--ink-a40:rgba(22,20,15,.32);--acc-shadow:rgba(160,60,40,.25);--no:#a8322c}
+/* fills in the soft accent take dark text in light mode */
+[data-theme=light] :is(.cv,.b3-b,.bs-b,.b3-cv).c2,[data-theme=light] .qf .st.ok,[data-theme=light] .rs-b>b,[data-theme=light] .qg-i.p2{color:var(--ink)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -26,15 +31,22 @@ header{position:sticky;top:0;z-index:20;background:var(--bg-a82);backdrop-filter
 /* logo: the wordmark sets the box size; on hover the mark fades in on top of it, so nothing beside it moves */
 .logo{position:relative;display:block;line-height:0}
 .logo .lg-w{display:block;height:22px;width:auto;transition:opacity .2s}
+.logo .lg-w.l,.logo .lg-m.l,[data-theme=light] .logo .lg-w.d,[data-theme=light] .logo .lg-m.d{display:none}
+[data-theme=light] .logo .lg-w.l{display:block}[data-theme=light] .logo .lg-m.l{display:block}
 .logo .lg-m{position:absolute;left:50%;top:50%;height:30px;width:auto;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s}
 .logo:hover .lg-w,.logo:focus-visible .lg-w{opacity:0}
 .logo:hover .lg-m,.logo:focus-visible .lg-m{opacity:1}
 .links{display:flex;gap:4px;font-size:14px;color:var(--soft)}
 .links>a{padding:8px 12px;border-radius:8px}
 .links>a:hover{background:var(--panel)}
-.nav .btn{margin-left:auto}
+.nav .theme-t{margin-left:auto;margin-right:-14px}.nav .btn{margin-left:0}
 
 
+/* theme switch */
+.theme-t{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;color:var(--soft);border:1px solid var(--line);transition:border-color .2s,color .2s}
+.theme-t:hover{border-color:var(--line-hover);color:var(--ink)}
+.theme-t svg{width:18px;height:18px}
+.theme-t .sun,[data-theme=light] .theme-t .moon{display:none}[data-theme=light] .theme-t .sun{display:block}
 /* ---------- top gallery: hero, motto, fit, plan as sideways slides ---------- */
 .hg{position:relative;border-bottom:1px solid var(--line)}
 .hg-track{display:flex;align-items:flex-start;transition:height .35s ease;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -600,8 +612,8 @@ h2 em{font-style:normal;color:var(--mute)}
 .fit-list li.ok+li.no{margin-top:32px}
 .fit-list li.no{color:var(--mute)}
 .fit-list li::before{content:"";position:absolute;left:0;top:50%;width:20px;height:20px;margin-top:-10px;background:center/20px no-repeat}
-.fit-list li.ok::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2300ff72' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E")}
-.fit-list li.no::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23ff5c5c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 5l10 10M15 5L5 15'/%3E%3C/svg%3E")}
+.fit-list li.ok::before{background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E") center/20px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E") center/20px no-repeat}
+.fit-list li.no::before{background:var(--no);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 5l10 10M15 5L5 15'/%3E%3C/svg%3E") center/20px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 5l10 10M15 5L5 15'/%3E%3C/svg%3E") center/20px no-repeat}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mbar{display:none}
 @media(max-width:760px){
@@ -621,6 +633,7 @@ footer nav{display:flex;gap:18px}
 @media(max-width:760px){
  .nav{height:56px;gap:12px}
  .links{margin-left:auto;gap:2px;font-size:14px}
+ .nav .theme-t{margin:0;width:36px;height:36px}
  .links>a{padding:8px 10px}
 }
 @media(max-width:600px){

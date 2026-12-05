@@ -82,7 +82,15 @@ if (board) {
 
 // hero: parents gathering around one academy
 const band = document.querySelector('.hero-band'), cv = document.getElementById('crowd'), cx = cv.getContext('2d');
-const COLS = ['#fefcde','#fefcde','#fefcde','#00ff72','#00ff72','#bdf7cf','#55544a'];
+// dot colours come from the theme tokens (ink x3, accent x2, soft accent, a muted tone)
+const tok = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let COLS = [], INK = [254, 252, 222];
+const readTheme = () => {
+ const ink = tok('--ink'), acc = tok('--acc');
+ COLS = [ink, ink, ink, acc, acc, tok('--acc2'), tok('--line-hover')];
+ INK = [1, 3, 5].map(i => parseInt(ink.slice(i, i + 2), 16));
+};
+readTheme();
 let W = 0, H = 0, dots = [], start = performance.now(), running = false, visible = true, raf = 0;
 let box = {l: 0, t: 0, r: 0, b: 0};
 const seedDots = () => {
@@ -90,7 +98,7 @@ const seedDots = () => {
  for (let i = 0; i < n; i++) {
   const big = Math.random();
   dots.push({a: Math.random() * Math.PI * 2, f: .16 + .84 * Math.sqrt(Math.random()), r: big < .06 ? 9 + Math.random() * 10 : big < .32 ? 4 + Math.random() * 4 : 1.4 + Math.random() * 2.6,
-   sp: (Math.random() - .5) * .00009, a0: (Math.random() - .5) * 2.4, s0: 1.7 + Math.random() * 1.2, dl: Math.random() * 900, ph: Math.random() * 6.28, c: COLS[Math.floor(Math.random() * COLS.length)]});
+   sp: (Math.random() - .5) * .00009, a0: (Math.random() - .5) * 2.4, s0: 1.7 + Math.random() * 1.2, dl: Math.random() * 900, ph: Math.random() * 6.28, ci: Math.floor(Math.random() * 7)});
  }
 };
 const ease = x => 1 - Math.pow(1 - x, 3);
@@ -114,18 +122,19 @@ const frame = now => {
   const t0 = Math.max(0, Math.min(tx, ty));
   if (t0 >= .92) return;
   const sx = mx + dx * t0, sy = my + dy * t0, g = cx.createLinearGradient(sx, sy, x, y);
-  g.addColorStop(0, 'rgba(254,252,222,0)'); g.addColorStop(1, `rgba(254,252,222,${.1 * e})`);
+  g.addColorStop(0, `rgba(${INK},0)`); g.addColorStop(1, `rgba(${INK},${.1 * e})`);
   cx.strokeStyle = g; cx.beginPath(); cx.moveTo(sx, sy); cx.lineTo(x, y); cx.stroke();
  });
  pts.forEach(([x, y, d, e]) => {
   const under = x > box.l && x < box.r && y > box.t && y < box.b;
   cx.globalAlpha = (under ? (mob ? .28 : .14) : mob ? .8 : 1) * Math.min(1, e * 1.4);
-  cx.fillStyle = d.c; cx.beginPath(); cx.arc(x, y, mob ? d.r * .75 : d.r, 0, 6.29); cx.fill();
+  cx.fillStyle = COLS[d.ci]; cx.beginPath(); cx.arc(x, y, mob ? d.r * .75 : d.r, 0, 6.29); cx.fill();
  });
  cx.globalAlpha = 1;
 };
 const loop = now => { frame(now); raf = (running && visible && !document.hidden) ? requestAnimationFrame(loop) : 0; };
 const kick = () => { if (!raf && running && visible) raf = requestAnimationFrame(loop); };
+document.addEventListener('yh-theme', () => { readTheme(); if (!raf) frame(performance.now()); });
 const size = () => {
  const r = band.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), was = W < 600;
  W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
