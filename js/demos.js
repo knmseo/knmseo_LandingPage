@@ -35,14 +35,23 @@ document.addEventListener('click', e => {
 const pick = (g, v) => {
  const cls = g.dataset.pick || 'on';
  if (v == null) delete g.dataset.sel; else g.dataset.sel = v;
- g.querySelectorAll('[data-v],[data-p]').forEach(x => x.classList.toggle(cls, (x.dataset.v ?? x.dataset.p) === v));
+ let shown = false;
+ g.querySelectorAll('[data-v],[data-p]').forEach(x => { const on = (x.dataset.v ?? x.dataset.p) === v; x.classList.toggle(cls, on); if (on && 'p' in x.dataset) shown = true; });
+ g.querySelectorAll('[data-else]').forEach(x => x.classList.toggle(cls, v != null && !shown));
+};
+// data-near: a click that misses every item still picks the closest one within 28px
+const nearest = (g, x, y) => {
+ let best = null, bd = 28;
+ g.querySelectorAll('[data-v]').forEach(it => { const r = it.getBoundingClientRect(); const d = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)); if (d < bd) { bd = d; best = it; } });
+ return best;
 };
 document.addEventListener('click', e => {
  const t = e.target.closest ? e.target : e.target.parentElement;
  const g = t && t.closest('[data-pick]');
  if (!g || g.closest('.tile')) return;
  if (t.closest('[data-close]')) return pick(g, null);
- const it = t.closest('[data-v]');
+ let it = t.closest('[data-v]');
+ if ((!it || !g.contains(it)) && g.hasAttribute('data-near')) it = nearest(g, e.clientX, e.clientY);
  if (!it || !g.contains(it)) return;
  const v = it.dataset.v;
  pick(g, g.hasAttribute('data-toggle') && g.dataset.sel === v ? null : v);

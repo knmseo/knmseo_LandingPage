@@ -373,8 +373,6 @@ a.tile:hover .cap-go,a.tile:focus-visible .cap-go{display:inline}
 
 
 /* ---------- interactive versions (js/demos.js pickers) ---------- */
-.stage{transition:transform .25s ease,box-shadow .25s ease}
-.stage:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--line-hover),0 22px 40px -28px var(--shade-90)}
 .stage [data-pick] [data-v]{cursor:pointer}
 [data-pick] [data-v]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* 시간표 주간표: 학년 filter */
@@ -444,6 +442,100 @@ a.tile:hover .cap-go,a.tile:focus-visible .cap-go{display:inline}
 .qf-c span.on:hover{color:var(--bg);border-color:var(--ink)}
 .qf[data-sel=wait] li:not([data-st=wait]),.qf[data-sel=ok] li:not([data-st=ok]){display:none}
 .qf li:hover b{color:var(--acc2)}
+
+/* stages: outline only on hover */
+.stage{transition:box-shadow .2s ease}
+.stage:hover{box-shadow:inset 0 0 0 1px var(--line-hover)}
+.stage.dark:hover{box-shadow:inset 0 0 0 1px var(--line-hover)}
+/* 강사소개 */
+.tc .av,.tq .av,.pr .av{transition:box-shadow .2s}
+.tc:hover .av,.tq:hover .av,.pr .who:hover .av{box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--acc)}
+.tq blockquote::before,.tq blockquote::after{transition:color .2s}
+.tq:hover blockquote::before,.tq:hover blockquote::after{color:var(--acc)}
+.pr li{transition:opacity .2s}
+.pr .no{transition:background .2s,color .2s,box-shadow .2s}
+.pr li:not(.on) .no{background:transparent;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line-2)}
+.pr li:hover:not(.on) .no{box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}
+.pr li.on b{color:var(--acc)}
+/* 반별: selected 반 */
+.cls div.on{border-color:var(--acc)}.cls div.on b{color:var(--acc)}
+/* 교재 목록형 */
+.bl li{transition:background .15s}
+.bl .cv{transition:transform .2s}
+.bl li:hover .cv,.bl li.on .cv{transform:translateY(-3px) rotate(-3deg)}
+.bl li.on b{color:var(--acc)}.bl li.on .vol{border-color:var(--acc);color:var(--acc)}
+/* 교재 3D: wider hit area per book */
+.b3-b::after{content:"";position:absolute;inset:-14px -10px}
+/* 공지사항 게시판 */
+.nt li{transition:background .15s}
+.nt li:hover .t{color:var(--acc2)}
+.nt li.on .t{color:var(--acc);font-weight:500}
+.nt li.on .new{display:none}
+/* 공지사항 카드형 */
+.ntc-main[data-p]:not(.on){display:none}
+.ntc-main.on{animation:pop .3s ease}
+.ntc-sub{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ntc-sub div{border:1px solid transparent;transition:border-color .15s,background .15s}
+.ntc-sub div:hover{border-color:var(--line-hover)}
+.ntc-sub div.on{border-color:var(--acc)}.ntc-sub div.on b{color:var(--acc)}
+.ntc-sub b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* 공지사항 달력형 */
+.cal-g span[data-v]{transition:background .15s,box-shadow .15s}
+.cal-g span[data-v]:hover{box-shadow:inset 0 0 0 1px var(--line-hover)}
+.cal-g span[data-v].on{box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--ink)}
+.cal-d{margin-top:10px;min-height:42px}
+.cal-d p{display:none;margin:0;gap:10px;align-items:flex-start}
+.cal-d p.on{display:flex;animation:pop .25s ease}
+.cal-d i{width:10px;height:10px;flex:none;margin-top:4px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--line-2)}
+.cal-d i.e1{background:var(--acc);box-shadow:none}.cal-d i.e2{background:var(--ink);box-shadow:none}.cal-d i.e3{box-shadow:inset 0 0 0 1px var(--acc)}
+.cal-d b{display:block;font-weight:500;font-size:13px}.cal-d small{color:var(--mute)}
+/* 학부모 QnA 대화형 */
+.qa .q{cursor:pointer;transition:border-color .15s,background .15s}
+.qa .q:hover{border-color:var(--line-hover)}
+.qa .q.on{border-color:var(--acc)}
+.qa .a:not(.on){display:none}
+.qa .a.on{animation:pop .3s ease}
+/* 학부모 QnA 아코디언 */
+.acc summary{transition:color .15s}.acc summary:hover{color:var(--acc2)}
+.acc details[open] summary{color:var(--acc)}
+/* 학부모 QnA 갤러리형 */
+.qt-i{transition:background .15s,transform .15s}
+.qt-i:hover:not(.on){background:var(--card-2)}
+.qt-n [data-p]:not(.on){display:none}
+/* 수강후기 */
+.rv blockquote{transition:background .15s}
+.rv blockquote:hover{background:var(--card-2)}
+.rvl-c span{transition:background .15s,color .15s,border-color .15s}
+.rvl-c span:hover{border-color:var(--line-hover);color:var(--ink)}
+.rvl-c span.on:hover{color:var(--bg);border-color:var(--ink)}
+.rvl[data-sel=m] li:not([data-g=m]),.rvl[data-sel=h] li:not([data-g=h]){display:none}
+.rvl li:hover .ini{background:var(--acc);color:var(--bg)}
+.rvl .ini{transition:background .15s,color .15s}
+/* 질문게시판 */
+.qc-m{transition:transform .15s}
+.qc-m:hover{transform:translateY(-2px)}
+.qg-i{transition:transform .2s ease,box-shadow .2s ease}
+.qg-i:hover{transform:rotate(0) translateY(-3px)}
+.qg-i.on{transform:rotate(0) scale(1.03);box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
+/* 강의 영상 플레이어 */
+.vd-cap [data-p]:not(.now),.vd-bar [data-p]:not(.now){display:none}
+.vd-cap em{font-style:normal}
+.vd-cap b span{background:none;padding:0;font-size:inherit;border-radius:0}
+.vd-play{transition:transform .2s}
+.vd-player:hover .vd-play,.vg figure:hover .vd-play{transform:scale(1.12)}
+.vd-list li{transition:color .15s}
+.vd-list li:hover{color:var(--ink)}
+.vd-list li .pl{display:none;color:var(--acc)}
+.vd-list li.now .pl{display:inline}.vd-list li.now .dur{display:none}
+/* 강의 영상 단원별 */
+.vg .th{transition:box-shadow .15s}
+.vg figure.on .th{box-shadow:0 0 0 2px var(--acc)}
+.vg figure.on b{color:var(--acc)}
+/* 강의 영상 결석 보강 */
+.mkv li{transition:color .15s}
+.mkv li:hover span:nth-child(2){color:var(--acc2)}
+.mkv li.on span:nth-child(2){color:var(--acc)}
 
 /* ---------- motto ---------- */
 .motto{padding-block:56px}
