@@ -47,7 +47,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg-a82);backdrop-filter
 .hg-side{display:none;position:absolute;z-index:3;top:calc(50svh - 90px);width:36px;height:36px;place-items:center;border-radius:50%;color:var(--ink);background:rgba(14,14,14,.7);border:1px solid var(--line);backdrop-filter:blur(8px)}
 .hg-side.prev{left:6px}.hg-side.next{right:6px}
 @media(max-width:760px){
- .hg-slide{padding-bottom:24px}
+ .hg-slide{padding-bottom:24px;min-height:calc(100svh - 56px)}
  .hg-nav{position:static;transform:none;margin:0 auto 16px;width:max-content;max-width:calc(100% - 24px)}
  .hg-arrow{display:none}
  .hg-tabs button{padding:0 11px}
@@ -612,7 +612,12 @@ footer nav{display:flex;gap:18px}
  .tile,.tile.w4{grid-column:span 3}
  .plan-in{grid-template-columns:1fr}
 }
-@media(max-width:760px){.links{display:none}}
+/* phones: the header stays on top with the two page links (the KakaoTalk button moves to the bottom bar) */
+@media(max-width:760px){
+ .nav{height:56px;gap:12px}
+ .links{margin-left:auto;gap:2px;font-size:14px}
+ .links>a{padding:8px 10px}
+}
 @media(max-width:600px){
  .bento{grid-template-columns:1fr}.tile,.tile.w4{grid-column:auto}
  .tt{grid-template-columns:30px repeat(6,minmax(0,1fr));padding:16px 12px;font-size:11px}
