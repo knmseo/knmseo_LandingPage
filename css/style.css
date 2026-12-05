@@ -23,8 +23,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 header{position:sticky;top:0;z-index:20;background:var(--bg-a82);backdrop-filter:blur(14px)}
 .nav{display:flex;align-items:center;gap:28px;height:68px}
 .logo,.wordmark{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.05em}
-.logo{display:block;line-height:0}
-.logo img{display:block;height:22px;width:auto}
+/* logo: the wordmark sets the box size; on hover the mark fades in on top of it, so nothing beside it moves */
+.logo{position:relative;display:block;line-height:0}
+.logo .lg-w{display:block;height:22px;width:auto;transition:opacity .2s}
+.logo .lg-m{position:absolute;left:0;top:50%;height:30px;width:auto;transform:translateY(-50%);opacity:0;transition:opacity .2s}
+.logo:hover .lg-w,.logo:focus-visible .lg-w{opacity:0}
+.logo:hover .lg-m,.logo:focus-visible .lg-m{opacity:1}
 .links{display:flex;gap:4px;font-size:14px;color:var(--soft)}
 .links>a{padding:8px 12px;border-radius:8px}
 .links>a:hover{background:var(--panel)}
