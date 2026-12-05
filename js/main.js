@@ -20,12 +20,17 @@ setInterval(() => { if (paused || document.hidden) return; ri = (ri + 1) % order
 const hgTrack = document.getElementById('hgTrack'), hgSlides = [...hgTrack.children], hgTabs = document.getElementById('hgTabs');
 hgTabs.innerHTML = hgSlides.map((s, i) => `<button role="tab" aria-selected="${i === 0}">${s.getAttribute('aria-label')}</button>`).join('');
 let hgCur = 0;
+// phones move the slides with a transform (the track never scrolls); wider screens scroll the track sideways
+const hgPhone = matchMedia('(max-width:760px)');
+const hgMark = () => { [...hgTabs.children].forEach((b, k) => b.setAttribute('aria-selected', k === hgCur)); hgTrack.style.setProperty('--hg', hgCur); hgFit(); };
 const hgGo = i => {
  hgCur = (i + hgSlides.length) % hgSlides.length;
- hgTrack.scrollTo({left: hgSlides[hgCur].offsetLeft - hgTrack.offsetLeft, behavior: reduce ? 'auto' : 'smooth'});
+ if (hgPhone.matches) { hgTrack.scrollLeft = 0; hgMark(); }
+ else hgTrack.scrollTo({left: hgSlides[hgCur].offsetLeft - hgTrack.offsetLeft, behavior: reduce ? 'auto' : 'smooth'});
  // on a phone the tabs sit below a tall slide: bring the new slide's top back into view
  if (hgTrack.getBoundingClientRect().top < 0) hgTrack.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
 };
+hgPhone.addEventListener('change', () => { hgTrack.scrollLeft = 0; hgGo(hgCur); });
 hgTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) hgGo([...hgTabs.children].indexOf(b)); });
 document.getElementById('hgPrev').onclick = () => hgGo(hgCur - 1);
 document.getElementById('hgNext').onclick = () => hgGo(hgCur + 1);
@@ -34,7 +39,7 @@ document.getElementById('hgSideNext').onclick = () => hgGo(hgCur + 1);
 hgTrack.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); hgGo(hgCur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); hgGo(hgCur - 1); } });
 // the track takes the height of the slide in view, so a short slide leaves no gap below it
 const hgFit = () => { hgTrack.style.height = hgSlides[hgCur].offsetHeight + 'px'; };
-const hgIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { hgCur = hgSlides.indexOf(e.target); [...hgTabs.children].forEach((b, k) => b.setAttribute('aria-selected', k === hgCur)); hgFit(); } }), {root: hgTrack, threshold: .6});
+const hgIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !hgPhone.matches) { hgCur = hgSlides.indexOf(e.target); hgMark(); } }), {root: hgTrack, threshold: .6});
 const hgRO = new ResizeObserver(hgFit); hgSlides.forEach(s => hgRO.observe(s));
 hgSlides.forEach(s => hgIO.observe(s));
 

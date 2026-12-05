@@ -32,7 +32,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg-a82);backdrop-filter
 
 /* ---------- top gallery: hero, motto, fit, plan as sideways slides ---------- */
 .hg{position:relative;border-bottom:1px solid var(--line)}
-.hg-track{display:flex;align-items:flex-start;transition:height .35s ease;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.hg-track{display:flex;align-items:flex-start;transition:height .35s ease;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .hg-track::-webkit-scrollbar{display:none}
 .hg-track:focus-visible{outline-offset:-4px}
 .hg-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;min-height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center;padding-bottom:88px}
@@ -51,8 +51,9 @@ header{position:sticky;top:0;z-index:20;background:var(--bg-a82);backdrop-filter
  .hg-nav{position:static;transform:none;margin:0 auto 16px;width:max-content;max-width:calc(100% - 24px)}
  .hg-arrow{display:none}
  .hg-tabs button{padding:0 11px}
- /* phones: no sideways swiping (it fired on vertical scrolls); side arrows move the slides instead */
- .hg-track{overflow-x:hidden;touch-action:pan-y}
+ /* phones: the track never scrolls (vertical swipes pass to the page); side arrows slide it with a transform */
+ .hg-track{overflow:hidden;scroll-snap-type:none;touch-action:pan-y}
+ .hg-slide{transform:translateX(calc(var(--hg,0) * -100%));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
  .hg-slide>.wrap,.hg-slide.hero-band>.hero{padding-inline:48px}
  .hg-side{display:grid}
 }
@@ -450,7 +451,7 @@ h1 em{font-style:normal;color:var(--mute)}
 .chips button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;font-size:14px;color:var(--soft);border:1px solid var(--line)}
 .chips button:hover{border-color:var(--line-hover);color:var(--ink)}
 .chips button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.wk-track{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;transition:height .35s ease}
+.wk-track{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;transition:height .35s ease}
 .wk-track::-webkit-scrollbar{display:none}
 .wk-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
 .wk-top{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:start;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--line)}
