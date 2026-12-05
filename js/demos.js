@@ -2,16 +2,25 @@
 {
 
 // 교재 소개 / 3D: the books turn a little with the pointer
+// the book under a given x: split the row at the midpoints between book centres
+const column = (s, x) => {
+ let best = null, bd = Infinity;
+ s.querySelectorAll('[data-v]').forEach(b => { const r = b.getBoundingClientRect(), d = Math.abs(x - (r.left + r.right) / 2); if (d < bd) { bd = d; best = b; } });
+ return best;
+};
 document.addEventListener('pointermove', e => {
  const s = e.target.closest && e.target.closest('.b3');
  if (!s) return;
  const r = s.getBoundingClientRect();
  s.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
  s.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+ // hover goes to the book whose column the pointer is in, so the tilt never makes it flicker
+ const near = s.dataset.sel == null && !s.closest('.tile') ? column(s, e.clientX) : null;
+ s.querySelectorAll('.b3-b').forEach(b => b.classList.toggle('hov', b === near));
 });
 document.addEventListener('pointerout', e => {
  const s = e.target.closest && e.target.closest('.b3');
- if (s && !s.contains(e.relatedTarget)) { s.style.removeProperty('--mx'); s.style.removeProperty('--my'); }
+ if (s && !s.contains(e.relatedTarget)) { s.style.removeProperty('--mx'); s.style.removeProperty('--my'); s.querySelectorAll('.hov').forEach(b => b.classList.remove('hov')); }
 });
 
 // 교재 소개 / 캐러셀형: stacked books; a label, the arrows or the stack bring a book to the front
@@ -51,7 +60,8 @@ document.addEventListener('click', e => {
  if (!g || g.closest('.tile')) return;
  if (t.closest('[data-close]')) return pick(g, null);
  let it = t.closest('[data-v]');
- if ((!it || !g.contains(it)) && g.hasAttribute('data-near')) it = nearest(g, e.clientX, e.clientY);
+ if (g.dataset.near === 'x') it = column(g, e.clientX);
+ else if ((!it || !g.contains(it)) && g.hasAttribute('data-near')) it = nearest(g, e.clientX, e.clientY);
  if (!it || !g.contains(it)) return;
  const v = it.dataset.v;
  pick(g, g.hasAttribute('data-toggle') && g.dataset.sel === v ? null : v);
