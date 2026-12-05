@@ -7,7 +7,7 @@ const tiles = {};
 bento.querySelectorAll('.tile').forEach(t => tiles[t.dataset.k] = t);
 
 // tiles take turns being highlighted; pauses while the pointer is over the grid
-const order = ['curri','books','teacher','time','board','qa','review'];
+const order = ['curri','books','teacher','time','notice','qa','review','board','video'];
 let ri = 0, paused = false;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const light = k => { Object.values(tiles).forEach(t => t.classList.remove('on')); void tiles[k].offsetWidth; tiles[k].classList.add('on'); };
